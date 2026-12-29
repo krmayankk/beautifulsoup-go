@@ -262,3 +262,7 @@ their licences. This project has the [MIT licence](LICENSE).
 ## How it was built
 
 By AI agents, in checked steps. [HOW-IT-WAS-BUILT.md](HOW-IT-WAS-BUILT.md) has the time, the cost, what went wrong and what is uncertain.
+
+[![The whole run: five rows of boxes joined by arrows, from "Goal set" to "Achieved"](docs/how-it-was-built.png)](docs/how-it-was-built.png)
+
+Every lane is one agent or the person, and time runs to the right, over five rows. Red arrows are what went wrong.
