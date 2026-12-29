@@ -12,10 +12,19 @@ the popular Python library for web scraping. The project has:
 - the two parts below it, also rewritten: the HTML parser of html5lib (in
   `engine`) and the CSS selectors of soupsieve (in `css`).
 
-It needs nothing but Go's standard library. How close it gets to the original is
-measured, not claimed: see [COMPARISON.md](COMPARISON.md) for the tests that each
-of the two passes, every test left out, every difference in answers, and the speed
-of both.
+It needs nothing but Go's standard library.
+
+## Does it match the original?
+
+| | Python | This project |
+| --- | --- | --- |
+| Beautiful Soup's tests that pass in Python here | 773 | 715 converted and pass, 0 fail, 58 left out |
+| Official HTML files: cutting into pieces | 6,789 of 6,804 | **6,804** |
+| Official HTML files: building the tree | 1,558 of 1,725 | **1,721** |
+| Same question to both, on 25 real websites | | 1,300 of 1,300 the same |
+
+[WHAT-MATCHES.md](WHAT-MATCHES.md) says why 58 were left out, how we know that the converted tests are fair, and what
+differs. [COMPARISON.md](COMPARISON.md) has every detail, and the speed of both.
 
 ## Build it
 

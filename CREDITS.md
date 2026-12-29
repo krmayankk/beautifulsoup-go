@@ -42,6 +42,9 @@ translated from Beautiful Soup's own tests. The folder `leftout` lists those tha
 make no sense in Go. The pages in `testdata/bs4-fuzz` are copied unchanged from
 Beautiful Soup's folder `bs4/tests/fuzz`.
 
+The file `testdata/python-answers.jsonl` holds pages from Beautiful Soup's tests, and what Beautiful Soup answers.
+The script `tools/match.py` writes it.
+
 The way the engine reads HTML follows the
 [HTML standard](https://html.spec.whatwg.org/multipage/parsing.html) of the
 WHATWG.
