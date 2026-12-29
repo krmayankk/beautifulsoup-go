@@ -1,0 +1,4 @@
+TestEncoding::test_deprecated_renderContents	Tests a warning about the old name renderContents. This library has no old version to stay compatible with, only PrintOptions.Inner.
+TestPersistence::test_pickle_and_unpickle_identity	Tests pickle, a way of Python to store any object in a file. Go has nothing like it. A page is stored by printing it and reading that again.
+TestPersistence::test_unicode_pickle	Tests pickle, a way of Python to store any object in a file. Go has nothing like it. A page is stored by printing it and reading that again.
+TestEquality::test_hash	Tests that tags that look the same have the same hash, as Python needs it for its dictionaries. In Go a type cannot choose its hash. A map of nodes tells apart different nodes that look the same.

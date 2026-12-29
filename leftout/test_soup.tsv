@@ -1,0 +1,8 @@
+TestConstructor::test_replacement_classes	Replaces the classes for tags, texts and comments by subclasses. Go has no classes to replace: all nodes have the type Node. Options.StringTypes gives texts a type of their own and is tested.
+TestConstructor::test_invalid_markup_type	Gives the constructor a number or a function instead of a page and wants an exception. In Go the compiler refuses that.
+TestWarnings::test_parseOnlyThese_renamed_to_parse_only	Tests a warning about the old keyword argument "parseOnlyThese". Go has no keyword arguments, and this library has no old version to stay compatible with.
+TestWarnings::test_fromEncoding_renamed_to_from_encoding	Tests a warning about the old keyword argument "fromEncoding". Go has no keyword arguments, and this library has no old version to stay compatible with.
+TestWarnings::test_unrecognized_keyword_argument	Uses a keyword argument that does not exist and wants an exception. In Go an unknown field of Options does not compile.
+TestNewTag::test_xml_tag_inherits_self_closing_rules_from_builder	Needs the XML parser of lxml, and the original skips it without lxml. This library reads only HTML. The same test for HTML is there.
+TestPickle::test_normal_pickle	Tests pickle, a way of Python to store any object in a file. Go has nothing like it. A page is stored by printing it and reading that again.
+TestPickle::test_pickle_with_no_builder	Tests pickle, a way of Python to store any object in a file. Go has nothing like it. A page is stored by printing it and reading that again.

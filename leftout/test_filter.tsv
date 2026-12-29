@@ -1,0 +1,3 @@
+TestSoupStrainer::test_constructor_string_deprecated_text_argument	Tests a warning about the old keyword argument "text" and the old property "text". Go has no keyword arguments, and this library has no old version to stay compatible with.
+TestSoupStrainer::test_search_tag_deprecated	Tests a warning about the old name search_tag. This library has no old version to stay compatible with, only the new method AllowTag.
+TestSoupStrainer::test_search_deprecated	Tests a warning about the old name search. This library has no old version to stay compatible with, only the new method Match.

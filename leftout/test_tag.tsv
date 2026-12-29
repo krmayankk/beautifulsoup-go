@@ -1,0 +1,2 @@
+TestTag::test_member_access_invokes_find	Tests that soup.b means soup.find("b"). Go cannot look up a field by a name that is only known when the program runs. Find does the same.
+TestTag::test_deprecated_member_access	Tests a warning about the old way to write soup.bTag. Go cannot look up a field by a name that is only known when the program runs.

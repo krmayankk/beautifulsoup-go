@@ -1,0 +1,12 @@
+blog-find-21	Regular expressions are Go's own. In Go \d only means 0 to 9, in Python also the digits of other scripts, such as the Arabic ones on this page. In Go \p{Nd} means all of them.
+blog-find-22	Regular expressions are Go's own. In Go \d only means 0 to 9, in Python also the digits of other scripts, such as the Arabic ones on this page. In Go \p{Nd} means all of them.
+blog-find-23	Regular expressions are Go's own. In Go \w and \b only know the letters a to z without accents, in Python the é of café is a letter too. In Go \p{L} means any letter.
+blog-find-24	Regular expressions are Go's own. In Go \w and \b only know the letters a to z without accents, in Python the é of café is a letter too. In Go \p{L} means any letter.
+blog-find-25	Regular expressions are Go's own. They have no (?!...), because Go promises that a search never takes extremely long. So Go refuses this one, before the page is searched.
+blog-find-26	Regular expressions are Go's own. They have no (?!...), because Go promises that a search never takes extremely long. So Go refuses this one, before the page is searched.
+modern-select-2	html5lib is older than the tag template and treats it like an unknown one, so it drops the tr and td in it. Ours keeps them, as browsers and the HTML standard do.
+modern-find-2	html5lib is older than the tag template and treats it like an unknown one, so it drops the tr and td in it. Ours keeps them, as browsers and the HTML standard do.
+modern-find-16	html5lib is older than the tag template and treats it like an unknown one, so it drops the tr and td in it. Ours keeps them, as browsers and the HTML standard do.
+modern-select-16	html5lib drops an hr inside of select. The HTML standard has allowed it there since 2023, as a line between options, so ours keeps it.
+modern-find-12	html5lib does not know the tag rtc and puts it into the rb before it. In the HTML standard the start of rtc closes the rb, and ours does that.
+modern-find-14	html5lib does not know the tag template and lets it end the head, so it moves to the body. In the HTML standard a template can be in the head, and ours leaves it there.

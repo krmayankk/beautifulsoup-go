@@ -1,0 +1,1 @@
+TestEncodingDetector::test_deprecated_override_encodings	Tests a warning about the old keyword argument "override_encodings". Go has no keyword arguments, and this library has no old version to stay compatible with, only DecodeOptions.Known.

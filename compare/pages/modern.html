@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><title>Widgets</title><template id=in-head><p class=card>hidden</p></template></head>
+<body>
+<my-app version=2><nav><a href=/ aria-current=page>Home</a> <a href=/docs>Docs</a></nav>
+<template id=row><tr class=row><td class=cell>cell</td></tr></template>
+<main><section class=card><h2>Chart</h2>
+<svg viewbox="0 0 10 10" width=10><title>A circle</title><circle r=4 class=dot /><foreignObject><div class=inside>text</div></foreignObject><path d=M0 /></svg>
+<p class=card>After the chart</section>
+<section class="card wide"><h2>Formula</h2><math><mi>x</mi><mo>=</mo><mn>1</mn><annotation-xml encoding="text/html"><b>x is one</b></annotation-xml></math></section>
+<details open><summary>More</summary><dialog open>Hello</dialog></details>
+<video controls><source src=a.mp4><track src=a.vtt>No video</video>
+<ruby>base<rb>b<rtc>c<rt>t</ruby>
+<select id=menu><option>one<option>two<hr><option class=last>three</select>
+<search><input type=search name=q></search>
+<menu><menuitem>Copy<menuitem>Paste</menu>
+<p id=tail>Tail <slot name=s>slot</slot><wbr>end
+</main></my-app>
+</body>
+</html>

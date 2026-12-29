@@ -1,0 +1,4 @@
+TestHTML5LibBuilder::test_custom_attribute_dict_class	Replaces the class that holds the attributes of a tag by one that ignores what it is given. Go has no classes to replace: Attributes is one fixed type.
+TestHTML5LibBuilder::test_custom_attribute_value_list_class	Replaces the class that holds the words of an attribute such as class by one that adds a word. Go has no classes to replace: the words are a plain []string.
+TestHTML5LibBuilder::test_pickle_and_unpickle_identity	Tests pickle, a way of Python to store any object in a file. Go has nothing like it. A page is stored by printing it and reading that again.
+TestHTML5LibBuilder::test_pickle_and_unpickle_bad_markup	Tests pickle, a way of Python to store any object in a file. Go has nothing like it. A page is stored by printing it and reading that again.

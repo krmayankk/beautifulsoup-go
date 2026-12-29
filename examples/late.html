@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<title>Late list</title>
+<ul id="list"></ul>
+<script>
+  // Fills the list after one second, as many websites do.
+  setTimeout(function () {
+    for (const name of ["Apples", "Pears", "Plums"]) {
+      document.getElementById("list").innerHTML += "<li>" + name + "</li>";
+    }
+  }, 1000);
+</script>

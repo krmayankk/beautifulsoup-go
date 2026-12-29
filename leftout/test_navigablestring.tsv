@@ -1,0 +1,2 @@
+TestNavigableString::test_string_has_immutable_name_property	Tests that setting the name of a string raises an exception. In Go strings and tags are the same type with a plain field Name, and setting a field cannot fail.
+TestNavigableString::test_string_detects_attribute_access_attempt	Tests the message for using a string like a dictionary, as in string["attr"], and that string[2] is a character. In Go a Node cannot be indexed at all.

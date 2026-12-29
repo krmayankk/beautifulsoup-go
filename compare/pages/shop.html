@@ -1,0 +1,26 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<TITLE>Bargains!</TITLE>
+<BODY BGCOLOR=#ffffff onload="start('shop')">
+<TABLE ID=products BORDER=1>
+Lost text in the table
+<TR CLASS=head><TH>Name<TH>Price<TH ALIGN=right>Stock
+<TR><TD>Lamp<TD CLASS="price sale">€ 12<TD>3
+<TR DATA-id=7><TD><A HREF="/item?id=7&copy=1">Chair</A><TD CLASS=price>€ 40<TD>0
+<FORM ACTION=/buy METHOD=post>
+<TR><TD COLSPAN=2>Desk <TABLE CLASS=inner><TR><TD>oak<TD>pine</TABLE><TD>12
+</TR></TD>
+<DIV>Sold out: sofa</DIV>
+</FORM></TABLE>
+<form id=order action="/order" action="/other">
+<input name=count type=number min=1 max=9 value=12 required>
+<input name=mail type=email placeholder="you@example.com">
+<input type=checkbox name=gift checked> gift
+<input type=radio name=ship value=air><input type=radio name=ship value=sea checked=>
+<select name=size><option value=s>small<option value=m selected>medium<option value=l disabled>large</select>
+<textarea name=note>
+ <b>not bold</b> &lt;ok&gt;</textarea>
+<fieldset disabled><legend><input name=code></legend><input name=vat><button>Go</button></fieldset>
+<button type=submit>Buy
+</form>
+<a href=1.html>1</a><a href=2.html>2<a href=3.html>3</a>
+<p>Prices in &euro; &notanentity; &#8364; &#x80; &lt5

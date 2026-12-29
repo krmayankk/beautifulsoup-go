@@ -1,0 +1,3 @@
+# What `go build ./compare/ours` and `go build -o soup ./cmd/soup` leave behind
+/ours
+/soup

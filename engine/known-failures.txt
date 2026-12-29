@@ -1,0 +1,8 @@
+# Cases of html5lib-tests/tree-construction that do not pass, and why.
+# Each line has the file, the number of the case in it (from 0) and the reason.
+# `go test` fails for any other case, and also if a case listed here passes. It
+# does not skip these: `go test -v` logs each one as a known failure.
+scripted/adoption01.dat 0 needs JavaScript: the script changes the id of an element while the page is read
+scripted/ark.dat 0 needs JavaScript: the script changes the size of an element while the page is read
+scripted/webkit01.dat 0 needs JavaScript: the script adds text with document.write
+scripted/webkit01.dat 1 needs JavaScript: the script adds more scripts with document.write

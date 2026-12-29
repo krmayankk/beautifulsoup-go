@@ -1,0 +1,1 @@
+TestResultSet::test_getattr_exception	Tests the message for asking a list of results for an attribute such as "name". In Go that is a slice, and the compiler refuses it.
