@@ -10,6 +10,15 @@
 // before it is searched.
 //
 //	soup https://example.com li --render --wait li
+//
+// With ask, a model finds the selector: through the installed claude command, or
+// with the key in ANTHROPIC_API_KEY.
+//
+//	soup ask https://example.com 'all headings'
+//
+// With run, a command that was saved then is repeated without a model.
+//
+//	soup run headings
 package main
 
 import (
@@ -24,10 +33,13 @@ import (
 	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
-const usage = `Usage: soup [SOURCE] SELECTOR [--attr NAME | --html | --json]
+const usage = `Usage: soup [SOURCE] SELECTOR [[--text] [--attr NAME] | --html | --json]
        soup crawl ADDRESS SELECTOR [--depth N] [--max-pages N]
-                  [--delay SECONDS] [--any-site] [--attr NAME | --html | --json]
-Both with: [--render [--wait SELECTOR [--wait-timeout SECONDS]] [--no-sandbox]]
+                  [--delay SECONDS] [--any-site]
+                  [[--text] [--attr NAME] | --html | --json]
+       soup ask ADDRESS WISH
+       soup run NAME
+The first two with: [--render [--wait SELECTOR [--wait-timeout SECONDS]] [--no-sandbox]]
 
 Prints every part of a web page that matches a CSS selector.
 
@@ -36,6 +48,10 @@ piped input. Without it, piped input is read.
 
 By default, the text of every match is printed on a line of its own.
   --attr NAME  print the value of this attribute, if the match has it
+  --text       print the text with a space wherever a block such as a paragraph,
+               a table cell or a new line begins or ends, so that words of
+               different blocks stay apart; with --attr, print this text, a tab
+               and the attribute
   --html       print the HTML
   --json       print a list with the tag, attributes, text and HTML
 
@@ -59,13 +75,30 @@ Links that were added by scripts are followed too.
                    need; only for pages that you trust
 The environment variable SOUP_BROWSER names the browser if it is not found.
 
+soup ask turns a WISH in plain English into a soup command for the page. It shows
+the command with its first matches, asks if that is right, and tries again if you
+say what should be different. It only opens public web pages. The wish and a
+shortened copy of the page go to a model, in one of two ways:
+  claude             the installed command of Claude Code, after its login; if it
+                     is there, it is always used
+  ANTHROPIC_API_KEY  without claude, the key in this environment variable is used
+The environment variable SOUP_MODEL names another model than the usual one.
+In the end, the command can be saved under a name.
+
+soup run repeats the command that was saved under NAME and prints the same as the
+command itself. It needs no model. If it finds nothing any more, it offers to ask
+the model again.
+
 Options can be anywhere. After -- nothing is an option.
 
   soup page.html 'h2 a' --attr href
+  soup page.html 'h2 a' --text --attr href
   soup https://example.com h1
   cat page.html | soup 'table td' --json
   soup crawl https://example.com h1 --depth 1
   soup https://example.com li --render --wait li
+  soup ask https://example.com 'all headings with their links'
+  soup run headings
 `
 
 func main() { os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr)) }
@@ -73,6 +106,12 @@ func main() { os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr)) }
 // run does everything and returns the exit code: 2 for a wrong command line, 1
 // for other errors.
 func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	if len(args) > 0 && args[0] == "ask" {
+		return ask(args[1:], stdin, stdout, stderr)
+	}
+	if len(args) > 0 && args[0] == "run" {
+		return runSaved(args[1:], stdin, stdout, stderr)
+	}
 	c, err := parseArgs(args)
 	if errors.Is(err, flag.ErrHelp) {
 		fmt.Fprint(stdout, usage)
@@ -107,10 +146,11 @@ func parseArgs(args []string) (*command, error) {
 		args = args[1:]
 	}
 	var attr string
-	var html, asJSON bool
+	var text, html, asJSON bool
 	flags := flag.NewFlagSet("soup", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	flags.StringVar(&attr, "attr", "", "")
+	flags.BoolVar(&text, "text", false, "")
 	flags.BoolVar(&html, "html", false, "")
 	flags.BoolVar(&asJSON, "json", false, "")
 
@@ -167,12 +207,18 @@ func parseArgs(args []string) (*command, error) {
 	switch {
 	case formats > 1:
 		return nil, errors.New("only one of --attr, --html and --json is possible")
+	case text && (html || asJSON):
+		return nil, errors.New("--text is not possible with --html or --json")
 	case html:
 		c.format = formatHTML
 	case asJSON:
 		c.format = nil
 	case formats == 1 && (attr == "" || attr[0] == '-'):
 		return nil, errors.New("--attr needs the name of an attribute")
+	case text && formats == 1:
+		c.format = formatTextAndAttr(attr)
+	case text:
+		c.format = formatBlockText
 	}
 
 	switch len(words) {
@@ -239,7 +285,11 @@ func (c *command) run(stdin io.Reader, stdout, stderr io.Writer) error {
 	if err != nil {
 		return err
 	}
-	matches := c.selector.Select(doc, 0)
+	return c.print(stdout, c.selector.Select(doc, 0))
+}
+
+// print writes the matches of a single page.
+func (c *command) print(stdout io.Writer, matches []*soup.Node) error {
 	if c.format != nil {
 		return printLines(stdout, c.format, "", matches)
 	}

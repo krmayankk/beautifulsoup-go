@@ -15,6 +15,9 @@ import (
 
 // TestMain lets a test start this program as a process of its own.
 func TestMain(m *testing.M) {
+	if filepath.Base(os.Args[0]) == "claude" {
+		standIn()
+	}
 	if os.Getenv("SOUP_TEST_COMMAND") != "" {
 		main()
 	}

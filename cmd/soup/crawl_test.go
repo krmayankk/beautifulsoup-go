@@ -96,6 +96,18 @@ func contains(t *testing.T, got, want string) {
 	}
 }
 
+func TestCrawlText(t *testing.T) {
+	s := newSite(t, map[string]string{
+		"/":  `<a href=/b><b>B</b>ob<p>Cook</p></a><a>none</a>`,
+		"/b": `<a href="/"><div>Go</div><div>home</div></a>`,
+	})
+	out, _ := runCrawl(t, 0, s, s.URL, "a", "--text", "--attr", "href")
+	same(t, out, "{}/\tBob Cook\t/b\n{}/b\tGo home\t/\n")
+	out, _ = runCrawl(t, 0, s, s.URL, "a", "--text", "--depth", "0")
+	same(t, out, "{}/\tBob Cook\n{}/\tnone\n")
+	runCrawl(t, 2, s, s.URL, "a", "--text", "--json")
+}
+
 func TestCrawlCircle(t *testing.T) {
 	s := newSite(t, map[string]string{
 		"/":  `<h1 id=x>One</h1><a href="/b#part">b</a><a href=c>c</a><a href="mailto:a@b.c">m</a>`,

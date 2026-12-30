@@ -61,6 +61,35 @@ func TestOutput(t *testing.T) {
 	check(t, "", 0, usage, "--help")
 }
 
+func TestText(t *testing.T) {
+	const people = `<ul><li><a href="/eve?a=1&amp;b=2"><h3>Eve <i>M</i>oss</h3><div>Baker<!-- no --></div>since<br>May</a>
+<li><a>nobody</a><li><a href="">Empty</a><li><a href=/pic><img src=x></a></ul>`
+	const links = "Eve Moss Baker since May\t/eve?a=1&b=2\nEmpty\t\n\t/pic\n"
+	check(t, people, 0, links, "a", "--text", "--attr", "href")
+	check(t, people, 0, links, "--attr=href", "-", "a", "--text")
+	check(t, people, 0, "Eve Moss Baker since May\nnobody\nEmpty\n\n", "a", "--text")
+	check(t, people, 0, "Eve MossBakersinceMay\nnobody\nEmpty\n\n", "a")
+	check(t, people, 0, "Eve MossBakersinceMay\nnobody\nEmpty\n\n", "a", "--text=false")
+	check(t, people, 0, "", "h5", "--text", "--attr", "href")
+	check(t, example, 0, "First story\nno link\nS<\n", "a", "--text")
+
+	// Text around a block is kept apart from it, but inline tags change nothing.
+	check(t, "<div>a<section>b</section>c<span>d</span>e<hr>f</div>", 0, "a b cde f\n", "body > div", "--text")
+	check(t, "<table><tr><th>1<td>2<tr><td>3</table>", 0, "1 2 3\n", "table", "--text")
+	check(t, "<select><option>x<option>y</select>", 0, "x y\n", "select", "--text")
+
+	// Apart from the spaces it is the text that is printed by default.
+	const mixed = "<title>t</title><style>s</style><p>a<script>b  c</script>d<!--e--><template>f<p>g</template><svg><title>h</title>i</svg>"
+	print := func(args ...string) string {
+		var stdout strings.Builder
+		run(append(args, "*"), strings.NewReader(mixed), &stdout, io.Discard)
+		return strings.ReplaceAll(stdout.String(), " ", "")
+	}
+	if got, want := print("--text"), print(); got != want || got == "" {
+		t.Errorf("got  %q\nwant %q", got, want)
+	}
+}
+
 func TestWrongUse(t *testing.T) {
 	check(t, example, 2, "selector is missing")
 	check(t, example, 2, "selector is missing", "--json")
@@ -71,6 +100,11 @@ func TestWrongUse(t *testing.T) {
 	check(t, example, 2, "needs the name", "a", "--attr", "--json")
 	check(t, example, 2, "only one of", "a", "--html", "--json")
 	check(t, example, 2, "only one of", "a", "--attr", "href", "--json")
+	check(t, example, 2, "--text is not possible", "a", "--text", "--html")
+	check(t, example, 2, "--text is not possible", "a", "--json", "--text")
+	check(t, example, 2, "only one of", "a", "--text", "--attr", "href", "--json")
+	check(t, example, 2, "needs the name", "a", "--text", "--attr", "")
+	check(t, example, 2, "needs an argument", "a", "--text", "--attr")
 	check(t, example, 2, "", "-", "h2 >")
 }
 

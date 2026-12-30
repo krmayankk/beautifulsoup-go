@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"encoding/json"
 	"io"
+	"slices"
 	"strings"
 
 	soup "github.com/krmayankk/beautifulsoup-go"
@@ -17,6 +18,18 @@ func formatHTML(n *soup.Node) (string, bool) { return n.HTML(), true }
 
 func formatAttr(name string) format {
 	return func(n *soup.Node) (string, bool) { return n.Attr(name) }
+}
+
+func formatBlockText(n *soup.Node) (string, bool) { return blockText(n), true }
+
+func formatTextAndAttr(name string) format {
+	return func(n *soup.Node) (string, bool) {
+		value, ok := n.Attr(name)
+		if !ok {
+			return "", false
+		}
+		return blockText(n) + "\t" + value, true
+	}
 }
 
 // printLines writes a line for every match, with prefix before it.
@@ -64,3 +77,44 @@ func printJSON(w io.Writer, list any) error {
 // squeezedText returns the text in n with single spaces instead of all white
 // space.
 func squeezedText(n *soup.Node) string { return strings.Join(strings.Fields(n.Text()), " ") }
+
+// blocks are the tags that begin and end a piece of text of their own.
+var blocks = make(map[string]bool)
+
+func init() {
+	for _, name := range strings.Fields(`address article aside blockquote br caption
+		dd details dialog div dl dt fieldset figcaption figure footer form
+		h1 h2 h3 h4 h5 h6 header hr legend li main menu nav ol option p pre section
+		summary table tbody td tfoot th thead title tr ul`) {
+		blocks[name] = true
+	}
+}
+
+// blockText is like squeezedText, but with a space wherever a block begins or
+// ends.
+func blockText(n *soup.Node) string {
+	texts := slices.Collect(n.Strings()) // what counts as text depends on n
+	var b strings.Builder
+	var walk func(*soup.Node)
+	walk = func(n *soup.Node) {
+		if n.IsString() {
+			if len(texts) > 0 && n == texts[0] {
+				b.WriteString(n.Data)
+				texts = texts[1:]
+			}
+			return
+		}
+		block := blocks[n.Name]
+		if block {
+			b.WriteByte(' ')
+		}
+		for c := range n.Children() {
+			walk(c)
+		}
+		if block {
+			b.WriteByte(' ')
+		}
+	}
+	walk(n)
+	return strings.Join(strings.Fields(b.String()), " ")
+}
