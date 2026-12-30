@@ -11,7 +11,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"soup"
+	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
 // page is a page as it was loaded.

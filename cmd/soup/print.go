@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"soup"
+	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
 // format returns the line to print for a match, if there is one.

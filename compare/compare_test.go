@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // `go test` runs in the folder of this file.

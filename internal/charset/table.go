@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // none stands in the tables for bytes that mean nothing.

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"soup"
+	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
 // rendering says how to open pages in a browser.

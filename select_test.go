@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"soup/css"
+	"github.com/krmayankk/beautifulsoup-go/css"
 )
 
 // These tests are about what the original tests of Beautiful Soup in css_test.go

@@ -12,7 +12,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // Encoding is a way to write text as bytes.

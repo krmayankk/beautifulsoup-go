@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // tokenizerCases is the number of cases in html5lib-tests/tokenizer. The file

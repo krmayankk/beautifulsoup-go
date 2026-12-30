@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 type languageTest struct {

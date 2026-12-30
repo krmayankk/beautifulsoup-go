@@ -6,7 +6,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"soup/engine"
+	"github.com/krmayankk/beautifulsoup-go/engine"
 )
 
 // simpleParser is a rewrite of Python's html/parser.py, from Python 3.13, with

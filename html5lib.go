@@ -3,7 +3,7 @@ package soup
 import (
 	"strings"
 
-	"soup/engine"
+	"github.com/krmayankk/beautifulsoup-go/engine"
 )
 
 // html5lib is the parser HTML5Lib. The package engine does most of the work.

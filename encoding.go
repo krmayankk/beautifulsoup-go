@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"soup/internal/charset"
+	"github.com/krmayankk/beautifulsoup-go/internal/charset"
 )
 
 // DecodeOptions help to find out the encoding of a page.

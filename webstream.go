@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"strings"
 
-	"soup/engine"
-	"soup/internal/charset"
+	"github.com/krmayankk/beautifulsoup-go/engine"
+	"github.com/krmayankk/beautifulsoup-go/internal/charset"
 )
 
 // webStream finds out the encoding of a page as html5lib does, which follows the

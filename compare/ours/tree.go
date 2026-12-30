@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"soup/engine"
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/engine"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // tree answers with the tree of a page, or of a fragment inside an element such
