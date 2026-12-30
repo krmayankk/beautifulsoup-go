@@ -21,7 +21,7 @@ import (
 	"slices"
 	"strings"
 
-	"soup"
+	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
 const usage = `Usage: soup [SOURCE] SELECTOR [--attr NAME | --html | --json]

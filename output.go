@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"soup/internal/charset"
+	"github.com/krmayankk/beautifulsoup-go/internal/charset"
 )
 
 // PrintOptions change how a page is printed.

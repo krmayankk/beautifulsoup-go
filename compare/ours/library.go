@@ -10,8 +10,8 @@ import (
 	"regexp"
 	"slices"
 
-	"soup"
-	"soup/internal/wtf8"
+	soup "github.com/krmayankk/beautifulsoup-go"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // place is the part that all requests about the library have in common.

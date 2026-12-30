@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"soup"
+	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
 // limits says how far a crawl goes.

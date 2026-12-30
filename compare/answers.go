@@ -13,7 +13,7 @@ import (
 	"strings"
 	"unicode"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // question is one line of cases.json.

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"soup/internal/wtf8"
+	"github.com/krmayankk/beautifulsoup-go/internal/wtf8"
 )
 
 // Selector is a selector that has been read and can be used any number of times,

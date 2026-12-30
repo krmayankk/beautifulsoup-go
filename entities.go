@@ -6,8 +6,8 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"soup/engine"
-	"soup/internal/charset"
+	"github.com/krmayankk/beautifulsoup-go/engine"
+	"github.com/krmayankk/beautifulsoup-go/internal/charset"
 )
 
 // The functions here replace characters by references such as "&amp;". They can

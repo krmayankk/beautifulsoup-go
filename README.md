@@ -28,7 +28,13 @@ differs. [COMPARISON.md](COMPARISON.md) has every detail, and the speed of both.
 
 ## Build it
 
-You need [Go](https://go.dev/dl/) 1.24 or newer. In the folder of this project:
+You need [Go](https://go.dev/dl/) 1.24 or newer. To install the command `soup`:
+
+```sh
+go install github.com/krmayankk/beautifulsoup-go/cmd/soup@latest
+```
+
+Or build it yourself, in the folder of this project:
 
 ```sh
 go build -o soup ./cmd/soup
@@ -164,11 +170,10 @@ you ask otherwise. In some containers the browser cannot start with it, and then
 
 ## Use it from Go
 
-The module is just called `soup` and is not on a public address, so tell your own
-module where the folder is:
+In the folder of your own module:
 
 ```sh
-go mod edit -require=soup@v0.0.0 -replace=soup=/path/to/this/folder
+go get github.com/krmayankk/beautifulsoup-go@latest
 ```
 
 Then:
@@ -180,7 +185,7 @@ import (
 	"fmt"
 	"log"
 
-	"soup"
+	soup "github.com/krmayankk/beautifulsoup-go"
 )
 
 func main() {

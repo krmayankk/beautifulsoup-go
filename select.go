@@ -3,7 +3,7 @@ package soup
 import (
 	"iter"
 
-	"soup/css"
+	"github.com/krmayankk/beautifulsoup-go/css"
 )
 
 // Selector is a CSS selector such as "h2 > a[href]". One that is used more than
