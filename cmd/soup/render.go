@@ -111,6 +111,7 @@ type tab struct {
 	site    string // of the page that is open
 	arrived bool   // whether there is a page
 	loaded  bool
+	closing bool // whether no request may be sent any more
 
 	// These two end the visit.
 	redirect string // where the page leads, if only is set
@@ -145,6 +146,15 @@ func (r *renderer) open(t *tab) (p *page, late *waitError, err error) {
 	}
 	t.frame = target.TargetID
 	defer func() {
+		if t.session != "" {
+			// The browser sends all requests that still wait for a decision when
+			// a tab is closed. So they are refused first, and the page is stopped
+			// from making new ones.
+			t.closing = true
+			soon := time.Now().Add(2 * time.Second)
+			t.call("Emulation.setScriptExecutionDisabled", params{"value": true}, nil, soon)
+			t.call("Page.stopLoading", nil, nil, soon)
+		}
 		t.session = ""
 		t.call("Target.closeTarget", params{"targetId": t.frame}, nil, time.Now().Add(5*time.Second))
 	}()
@@ -281,7 +291,7 @@ func (t *tab) pause(d time.Duration) error {
 
 // snapshot returns the page as it is now.
 func (t *tab) snapshot() (*page, error) {
-	deadline := time.Now().Add(10 * time.Second)
+	deadline := time.Now().Add(min(10*time.Second, web.http.Timeout))
 	for {
 		var document struct {
 			Root struct {
@@ -397,6 +407,8 @@ func (t *tab) handleRequest(data json.RawMessage) error {
 	isPage := q.ResourceType == "Document" && q.FrameID == t.frame
 
 	switch {
+	case t.closing:
+		return stop()
 	case q.ResourceType == "Document" && !isPage && t.only:
 		// What is in a frame is not searched, and it would be one more page.
 		return stop()
